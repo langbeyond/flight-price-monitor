@@ -2,9 +2,8 @@ name: Flight Price Monitor
 
 on:
   schedule:
-    # 每天 01:00 / 07:00 / 13:00 / 19:00 UTC（北京时间 09/15/21/03 点）
-    - cron: '0 1,7,13,19 * * *'
-  workflow_dispatch:
+    - cron: "0 1,12 * * *"   # 每天北京时间 09:00 和 20:00 运行
+  workflow_dispatch:         # 允许在 Actions 页面手动点击运行
     inputs:
       from_code:
         description: '出发地三字码 (如 LZO)'
