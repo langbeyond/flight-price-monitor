@@ -2,7 +2,8 @@
 __pycache__/
 *.pyc
 *.pyo
-data/
+/data/
+!docs/data/
 logs/
 debug/
 user_data/
