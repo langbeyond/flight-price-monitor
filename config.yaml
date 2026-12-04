@@ -1,9 +1,12 @@
 # 机票价格监控配置（保存为仓库根目录 config.yaml）
+# 出发地涵盖北京双机场：首都机场 PEK + 大兴机场 PKX
+# 时间窗口：2027-02-03 至 2027-02-16（约一周行程）
+# 预警阈值：统一按单程 1200 元设提醒线（收到提醒后自行核对是否直飞或短中转及起降时段）
 
 routes:
-  # 海南方向
-  - from: BJS
-    from_name: 北京
+  # --- 1. 海南方向（琼海、海口、三亚） ---
+  - from: PEK
+    from_name: 北京首都
     to: BAR
     to_name: 琼海
     dates:
@@ -11,8 +14,17 @@ routes:
       - "2027-02-15"
     alert_threshold: 1200
 
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: BAR
+    to_name: 琼海
+    dates:
+      - "2027-02-08"
+      - "2027-02-15"
+    alert_threshold: 1200
+
+  - from: PEK
+    from_name: 北京首都
     to: HAK
     to_name: 海口
     dates:
@@ -20,8 +32,17 @@ routes:
       - "2027-02-11"
     alert_threshold: 1200
 
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: HAK
+    to_name: 海口
+    dates:
+      - "2027-02-04"
+      - "2027-02-11"
+    alert_threshold: 1200
+
+  - from: PEK
+    from_name: 北京首都
     to: SYX
     to_name: 三亚
     dates:
@@ -29,9 +50,18 @@ routes:
       - "2027-02-11"
     alert_threshold: 1200
 
-  # 云南方向
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: SYX
+    to_name: 三亚
+    dates:
+      - "2027-02-04"
+      - "2027-02-11"
+    alert_threshold: 1200
+
+  # --- 2. 云南方向（昆明、西双版纳、文山、芒市、腾冲、普洱） ---
+  - from: PEK
+    from_name: 北京首都
     to: KMG
     to_name: 昆明
     dates:
@@ -39,8 +69,17 @@ routes:
       - "2027-02-11"
     alert_threshold: 1200
 
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: KMG
+    to_name: 昆明
+    dates:
+      - "2027-02-04"
+      - "2027-02-11"
+    alert_threshold: 1200
+
+  - from: PEK
+    from_name: 北京首都
     to: JHG
     to_name: 西双版纳
     dates:
@@ -48,8 +87,17 @@ routes:
       - "2027-02-11"
     alert_threshold: 1200
 
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: JHG
+    to_name: 西双版纳
+    dates:
+      - "2027-02-04"
+      - "2027-02-11"
+    alert_threshold: 1200
+
+  - from: PEK
+    from_name: 北京首都
     to: WNH
     to_name: 文山
     dates:
@@ -57,8 +105,17 @@ routes:
       - "2027-02-12"
     alert_threshold: 1200
 
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: WNH
+    to_name: 文山
+    dates:
+      - "2027-02-05"
+      - "2027-02-12"
+    alert_threshold: 1200
+
+  - from: PEK
+    from_name: 北京首都
     to: LUM
     to_name: 芒市
     dates:
@@ -66,8 +123,17 @@ routes:
       - "2027-02-12"
     alert_threshold: 1200
 
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: LUM
+    to_name: 芒市
+    dates:
+      - "2027-02-05"
+      - "2027-02-12"
+    alert_threshold: 1200
+
+  - from: PEK
+    from_name: 北京首都
     to: TCZ
     to_name: 腾冲
     dates:
@@ -75,8 +141,17 @@ routes:
       - "2027-02-12"
     alert_threshold: 1200
 
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: TCZ
+    to_name: 腾冲
+    dates:
+      - "2027-02-05"
+      - "2027-02-12"
+    alert_threshold: 1200
+
+  - from: PEK
+    from_name: 北京首都
     to: SYM
     to_name: 普洱
     dates:
@@ -84,9 +159,18 @@ routes:
       - "2027-02-12"
     alert_threshold: 1200
 
-  # 四川攀西 & 贵州兴义
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: SYM
+    to_name: 普洱
+    dates:
+      - "2027-02-05"
+      - "2027-02-12"
+    alert_threshold: 1200
+
+  # --- 3. 四川攀西 & 贵州兴义（攀枝花、西昌、兴义） ---
+  - from: PEK
+    from_name: 北京首都
     to: PZI
     to_name: 攀枝花
     dates:
@@ -94,8 +178,17 @@ routes:
       - "2027-02-13"
     alert_threshold: 1200
 
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: PZI
+    to_name: 攀枝花
+    dates:
+      - "2027-02-06"
+      - "2027-02-13"
+    alert_threshold: 1200
+
+  - from: PEK
+    from_name: 北京首都
     to: XIC
     to_name: 西昌
     dates:
@@ -103,8 +196,17 @@ routes:
       - "2027-02-13"
     alert_threshold: 1200
 
-  - from: BJS
-    from_name: 北京
+  - from: PKX
+    from_name: 北京大兴
+    to: XIC
+    to_name: 西昌
+    dates:
+      - "2027-02-06"
+      - "2027-02-13"
+    alert_threshold: 1200
+
+  - from: PEK
+    from_name: 北京首都
     to: ACX
     to_name: 兴义
     dates:
@@ -112,7 +214,15 @@ routes:
       - "2027-02-13"
     alert_threshold: 1200
 
-# 优先用纯 httpx 的 fliggy / tuniu，跑得快且少占 Actions 时长；需扩大覆盖可再加 qunar
+  - from: PKX
+    from_name: 北京大兴
+    to: ACX
+    to_name: 兴义
+    dates:
+      - "2027-02-06"
+      - "2027-02-13"
+    alert_threshold: 1200
+
 platforms:
   - fliggy
   - tuniu
